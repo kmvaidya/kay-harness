@@ -1,0 +1,12 @@
+{
+  "name": "kay-harness-local",
+  "description": "Local catalog for the kay-harness coding-agent plugin.",
+  "owner": { "name": "kay-harness" },
+  "plugins": [
+    {
+      "name": "kay-harness",
+      "source": "./plugins/kay-harness",
+      "category": "Productivity"
+    }
+  ]
+}
