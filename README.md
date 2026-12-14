@@ -1,6 +1,8 @@
 # kay-harness
 
-Version 0.1.0 ships one skill, `delegate-work`. Invoke it as the lead agent before delegating a coding task. It helps you write the brief each worker will receive and decide which assignments can start independently.
+Kay-harness is a general-purpose plugin for work with AI agents. Its skills draw on approved lessons from the harness knowledge base. Each skill keeps the scope of the guidance it teaches, which can be broad or specific to a field. See [how we decide what to ship](AGENTS.md).
+
+Version 0.1.0 ships one skill, `delegate-work`. Its description focuses on coding tasks. In one invocation, it helps a lead agent decide which assignments can start independently, draft each worker’s brief and specify what evidence to return.
 
 Both clients load the same [skill](plugins/kay-harness/skills/delegate-work/SKILL.md) and [lesson](plugins/kay-harness/skills/delegate-work/references/working-with-a-coding-agent.md). In the PowerShell examples below, set `$harness` to the absolute path of this checkout, then run the commands from the project where you want to use the skill.
 
