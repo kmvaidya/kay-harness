@@ -1,10 +1,12 @@
 ---
 name: delegate-work
-description: Use as the lead agent when preparing to spawn a subagent or delegate to another coding agent. Draft the assignment the worker will receive and judge whether it can proceed independently.
+description: Use as the lead agent when preparing to spawn a subagent or delegate to another agent. Draft the assignment the worker will receive and judge whether it can proceed independently.
 ---
 
-Read “Delegate work that can advance independently” in [Working with a coding agent](references/working-with-a-coding-agent.md). Decide which questions each worker can answer with the evidence already available. Sequence any assignment that depends on another worker’s result or an unresolved decision.
+Which assignments can start independently with the evidence in hand? Sequence dependent work after the result or decision it needs. If the user can recognize a preference but can’t describe it, ask for alternatives on the same example. If they need help judging, ask for a demonstration of what goes wrong and why.
 
-Write each brief directly to its worker. Give it a bounded question or change to own and enough context to start. Use “Give a reference and say how the result will be judged” to identify the evidence and the property to check. When findings must fit together, name the same input in each brief and identify where the observations should meet. If a shared artifact is missing, specify a reproducible input the workers can both use, or make obtaining it a prerequisite for dispatch.
+Write directly to each worker. Give a bounded question or change, enough context to start and the evidence to return. Say which property of a reference matters and how to test it in use. A still image shows a subtitle’s position. Playback across a cut tests timing.
 
-Use “Hand off enough understanding for the next decision” to specify what to return so you can reconcile the findings, check the evidence, and decide what comes next. If the user asks to review the briefs first, present them and wait before dispatch.
+When findings must fit together, specify a shared input and where to compare observations. If the input is missing, provide a reproducible example or obtain it first. Use the [timestamp example](references/working-with-a-coding-agent.md#delegate-work-that-can-advance-independently) to decide what each worker should return so you can reconcile the results.
+
+If the user asks to review the briefs, present them and wait before dispatch.

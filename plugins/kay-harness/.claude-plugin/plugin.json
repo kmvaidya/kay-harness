@@ -1,6 +1,6 @@
 {
   "name": "kay-harness",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "author": { "name": "kay-harness" },
-  "description": "Draft worker briefs before delegating coding tasks."
+  "description": "Delegate work, read a source, survey evidence and write for readers who skim."
 }
