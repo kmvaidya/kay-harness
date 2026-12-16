@@ -1,6 +1,10 @@
 # kay-harness
 
-Kay-harness gives Codex and Claude Code 12 skills for working with agents, evaluating their work and communicating evidence. Each skill works on its own. The plugin includes all 10 approved lessons from the harness knowledge base. See [how we decide what to ship](AGENTS.md).
+Kay Harness is the general-purpose harness Kay curates to bring to any project, on any device, across AI tools. The goal is to carry the ways Kay has chosen to work from one setting to another, from writing code in an editor to working through a research question in a chat app.
+
+The harness can include agents, skills, hooks, instructions, tools, MCP servers, permissions and other components. Kay decides what belongs in it and [retains control over major decisions](AGENTS.md#major-decisions-belong-to-kay).
+
+The 0.3.0 proposal bundles 12 skills for Codex and Claude Code with 10 approved lessons. Each skill works on its own. The [project instructions](AGENTS.md) explain how to apply the lessons while working on Kay Harness.
 
 ## Plan, delegate and resume work
 
