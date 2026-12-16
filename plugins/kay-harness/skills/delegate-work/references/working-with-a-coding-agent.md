@@ -1,58 +1,91 @@
 # Working with a coding agent
 
-A coding agent can build exactly what you ask for and still leave your problem unsolved. You may be discovering what you need as you go. The agent has to judge which questions it can answer from the evidence and when you need to try something for yourself.
+A video editor needs editable subtitles. The first version plays beautifully. Then you trim half a sentence and the remaining words appear a second late. What would you have wanted the agent to show you before building the feature?
 
-## Choose an exercise that reveals what you still need to learn
+## Start with the review, even when working alone
 
-Suppose you ask an agent to add subtitles to a video editor. You know the subtitles must be editable, so put that requirement in the brief. You also know you haven’t decided what should happen to the subtitles when someone trims a clip. Try the question on a ten-second clip with a sentence that crosses the cut. Deciding what the editor should do in that case may change how it stores timing information.
+Try this brief on a ten-second clip.
 
-Some preferences only become clear when you see a result. If you can recognize a readable caption but can’t describe one, ask for a few renderings of the same frame. If you’ve never subtitled a video, choosing among mockups may itself be difficult. Ask an experienced editor or the agent to walk through a scene where captions disappear too soon to read. Once you can recognize the problem, you can give useful feedback on the design.
+> Let an editor correct one word and trim through a spoken sentence. Show me the caption before the cut, after the cut and in the exported video. Tell me which timing rule you chose and where I can try it.
 
-In his field guide to working with Claude, Thariq Shihipar calls these four situations *known knowns*, *known unknowns*, *unknown knowns*, and *unknown unknowns*. Asking for more detail only helps when the person already has that detail to give. In the guide’s video-editing example, a short prototype settled whether on-screen elements could line up with speech. When the author struggled to judge color treatments, a lesson in color grading helped him see what to look for. When someone can’t yet tell the agent what they need, what would help them decide—a sketch, a working sample, or an explanation?
+The brief leaves the implementation open. It tells the agent what evidence the reviewer needs. The same idea works for a single icon. Give the agent the neighboring icons, point out the shape that must remain recognizable and ask for a rendering at the actual 24-pixel toolbar size. If the button is interactive, try it. A screenshot establishes little about what happens after a click. [OpenAI, GPT-6.2 in Codex, introduction and visual references](https://learn.chatgpt.com/guides/prompting-gpt-6-2-astra)
 
-## Give a reference and say how the result will be judged
+## Choose what will help the person decide
 
-A reference works best when the agent knows which property to preserve. For a feature with subtle retry behavior, point to the implementation that gets it right and identify the sequence of events to reproduce. Code can show what happens on a second failure even when the reference uses another language. For a visual task, an image can communicate hierarchy and proportion at a glance. Explain which details matter and where the finished work will appear.
+Thariq Shihipar describes four kinds of knowledge in [Finding your unknowns](https://claude.com/resources/articles/a-field-guide-to-claude-fable-finding-your-unknowns). They call for different ways of working together.
 
-The toolbar icon in OpenAI’s guide to GPT-6.2 in Codex makes a good review exercise. Give the agent the neighboring icons as context, have it render its candidate at 24 pixels, and see whether someone can recognize it there. If the shape blurs, simplify it and render it again. For an interactive component, exercise the intended action too. For the subtitle editor, trim the clip, play it back, and watch what happens to the word at the cut. A still image can look right even when the timing is wrong.
+| Situation                                | Try this                                           | What would settle it?                                                   |
+| ---------------------------------------- | -------------------------------------------------- | ----------------------------------------------------------------------- |
+| The requirement is known                 | State that captions must remain editable.          | Correct one word after import.                                          |
+| A choice is unresolved                   | Ask what should happen when a cut divides a word.  | Agree on the timing rule before choosing the data model.                |
+| The person can recognize a preference    | Render two treatments of the same frame.           | Identify what drove the choice, then try that criterion on a new frame. |
+| The person lacks the vocabulary to judge | Demonstrate a caption that disappears too quickly. | Ask the person to identify the same problem in another clip.            |
 
-## Surface consequential decisions early and keep routine work moving
+Say what you already know and where you need help judging. Shihipar could test synchronized graphics with a prototype. To judge color treatments he needed someone to teach him what to look for. Asking for another ten versions would have left that gap open.
 
-Before implementation, inspect what the code can tell you. Bring the person the unresolved question whose answer would most change the design. In a plan, put the data model, interfaces, and user-visible behavior where the reviewer can find them. Once those decisions are settled, a spec and a prototype can carry them into a fresh implementation session. When an edge case forces a departure, record what you found, the decision you made, and why. A temporary implementation note preserves the reasoning a later reviewer will need.
+### Look beyond the immediate request without expanding the job
 
-During implementation, the reason for a pause matters. A timed-out check calls for diagnosis and, when appropriate, a retry. A choice about deleting someone’s data calls for a decision by the person with authority over it. Ask about the specific action and continue any authorized work that is independent of the answer. A person granting approval can name both the operation and its target so the agent knows exactly what may proceed. Anthropic reports that its Claude Fable 5.2 model was particularly prone to ending a turn with unfinished work at lower effort settings. If the software that runs the agent (its harness) shows that behavior, make completion and recovery explicit and retain confirmation for consequential actions.
+Suppose a user asks to import a recording. The roadmap also calls for transcription and rendering. All three jobs can outlive the window that starts them. An agent could point out that a shared job queue might let them resume after interruption. It should explain the extra work of tracking state and preventing duplicate jobs.
 
-## Budget reasoning for the investigation behind the answer
+Ask what decision that observation changes today. A resumable import might justify recording a stable job ID now. An occasional short import might need only a retry button. Leave the queue for later until the workload warrants it. This example applies Shihipar’s brainstorming approach. A future use is a reason to surface an option, with the implementation still subject to the agreed scope.
 
-A one-line diagnosis can take more work than a page of summaries. Specify what evidence would make the diagnosis credible. If two causes fit the symptom, ask the agent to follow the evidence far enough to distinguish them. The GPT-6.2 Codex guide suggests Medium for a survey, High for tracing a cause across systems, and Extra High when several interacting causes need investigation. The expected length of the final explanation tells you little about that choice.
+## Spend attention on consequential choices
 
-For Fable 5.2 on the Claude API, Anthropic starts at `high` and compares nearby settings on representative tasks. Interactive planning may work well at `medium`, with higher effort reserved for unattended implementation. Compare completion, quality, elapsed time, and token use. Reserve `xhigh` for work where the gain is observable and `max` for rare cases where finding the model’s ceiling justifies the expense. If the answer is too long, specify what the reader needs to know. Effort primarily changes the work behind the answer. Recalibrate when changing models, even when the setting names look familiar.
+Inspect the code first. If a working example gets a retry sequence right, point to the code and name the behavior to preserve even across languages. Lead a plan with the data model, interfaces and user-visible decisions. Ask about the unresolved choice most likely to change them. Leave routine mechanics to the agent. Carry the spec and prototype into implementation and record any departure, its reason and its consequences. [Shihipar, interviews, references and implementation notes](https://claude.com/resources/articles/a-field-guide-to-claude-fable-finding-your-unknowns)
 
-## Delegate work that can advance independently
+A timed-out check calls for diagnosis. A choice about deleting someone’s data calls for specific authorization covering the action and target. Keep independent work moving. Anthropic saw Fable 5.2 stop early more often at lower effort. If a run stops after a recoverable obstacle, check incomplete work and retry behavior before adding a standing instruction. Keep approval for consequential actions. [Anthropic, finishing work and approvals](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2)
 
-Suppose subtitles drift out of sync after export. One agent can inspect how the editor records timestamps while another checks how the exporter converts timestamps to frames. Ask each to trace the same sample clip so their findings can be compared. Each can answer a bounded question from existing evidence. Give each the question, the relevant context, and the result the lead agent needs. The lead can then check how the findings fit together. If the second assignment depends on a design decision from the first, starting both immediately buys little.
+## Match reasoning effort to the investigation
 
-The two guides suggest different interventions. In Codex, explicitly permit subagents when work splits cleanly. A recurring research workflow can carry that permission in its skill. At Ultra, Codex can choose to delegate on its own. With Fable 5.2, first observe how much the harness already invites delegation and check the model and cost of each worker. If it delegates too readily, inspect standing instructions before tuning the tool description. On a shared machine, concurrent builds also compete for CPU and memory. Coordinate demanding runs and have each agent clean up its own temporary jobs and files.
+A short answer can require a long investigation. The [GPT-6.2 guide](https://learn.chatgpt.com/guides/prompting-gpt-6-2-astra) suggests Medium for a quick survey, High for tracing one cause across systems and Extra High for interacting causes. Ask what evidence could distinguish the competing explanations.
 
-## Put durable instructions where their scope is clear
+The [Fable 5.2 API guide](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2) starts at `high`, then tests neighboring settings on representative tasks. `medium` may suit interactive planning. Reserve `xhigh` for a measured gain and `max` for exploring the ceiling when cost permits. Recalibrate after a model change. Ask for a concise answer directly when length is the problem.
 
-Suppose the team checks every video export against a reference clip stored outside the codebase. Put the clip’s location and the review procedure in the project’s agent instructions, such as `AGENTS.md`, so the next contributor can perform the check. A preference to use a mail connector so a local app keeps keyboard focus belongs with the person who shares that machine. A workaround for one failed run belongs with the circumstances that justified it. Review inherited notes when a model repeatedly seeks permission for routine work. An old “never retry” can turn yesterday’s sensible precaution into today’s stalled export.
+To test worker settings, hold the lead and its brief fixed. Change the effort of one worker. Check whether the lead still receives the observation that changes the diagnosis. Compare the quality of the decision, completion, time and combined token use. A useful suggestion in one session cannot tell you whether extra reasoning caused it.
 
-Ownership is another instruction whose scope changes the resulting code. Anthropic found that calling Fable 5.2 the long-term maintainer of a codebase made it much more likely to consolidate duplication. It also made additional edits, some of which changed behavior or went unmentioned in the summary. Give that latitude when the task calls for structural work. For a narrow fix, describe the behavior to repair and the compatibility it must preserve. Review the actual diff in both cases.
+## When to put “Use subagents as needed” in AGENTS.md
 
-## Diagnose harness behavior before adding a prompt
+For GPT-6.2 Astra and Sol in Codex, [OpenAI’s guidance on parallel work](https://learn.chatgpt.com/guides/prompting-gpt-6-2-astra) gives the lead discretion to delegate independent work. If that opportunity recurs across the project, try this in `AGENTS.md` or the equivalent core instruction file.
 
-When a long run goes quiet, the model may have sent an update that the client discarded. In Anthropic’s Fable 5.2 integration, intermediate progress can arrive in a `thinking` block whose text is empty under the default display setting. Check the display setting and renderer first. If a person still waits through long stretches without news, count consecutive tool steps with no visible update and request a brief finding after such a stretch. A useful update tells the reader what changed or what decision is approaching. An unattended run has less need for narration.
+> Use subagents as needed. Split the work only when substantial parts can proceed independently. Reconcile the findings before recommending a change.
 
-A model migration calls for the same kind of diagnosis. Replay familiar long tasks, identify a specific failure, change one instruction, and compare outcomes and cost. A visible token allowance can change how much Fable spends. An old instruction to treat a prior answer as settled can make it less willing to catch its own error. A strict sentence-length rule can make related ideas harder to follow. Each has an observable consequence you can check before carrying it forward.
+Choose one home for the invitation. For a one-off investigation, put it in the request. If only the export diagnostic needs it, put it in that skill. If investigations, reviews and research all benefit, the project file can save you from repeating it in every prompt.
 
-Some failures belong to the integration itself. With Fable 5.2, changing earlier messages, tools, or system instructions can invalidate preserved thinking and cause the Messages API to reject a resumed request. Keep ordinary history append-only and use supported mechanisms for compaction or instruction updates. A refusal has its own stop reason and may include a category. Inspect those fields so the caller can report what happened. Where a user needs an account of the reasoning, the guide describes supported summaries. These details apply to the documented Claude integration. For another runtime, inspect its own response format and conversation rules.
+For drifting subtitles, one worker can trace how the editor records timestamps while another checks the conversion to frames during export. Give both the same failing clip and ask where the times first disagree. If the second worker needs a timing rule the first has yet to establish, settle the rule first.
 
-## Hand off enough understanding for the next decision
+Repeat the same investigations with and without the project line. Did the lead find evidence it otherwise missed and use it to explain the failure? Was the gain worth the time and combined cost? Also try correcting one caption. A single agent can handle it. Narrow or remove the standing invitation if it adds coordination without improving the result.
 
-Imagine reviewing the subtitle editor after the team has decided how trims should work. A report that says “All checks pass” still leaves the reviewer wondering what happens to a sentence that crosses the cut. A useful handoff explains the resulting behavior, points to the example that exercises it, and identifies any unresolved decision. Write for someone who has just opened the review and has never seen the tool calls. Implementation notes can supply the reasons for a surprising choice. A short demonstration can let a stakeholder judge its effect.
+The [GPT-6.2 guide on Ultra](https://learn.chatgpt.com/guides/prompting-gpt-6-2-astra) says Codex can already decide when to bring in subagents at that setting. Check the default again when changing models or clients. [Anthropic’s Fable 5.2 tests](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2) found that the model delegated readily in a coding product that encouraged it. Review existing invitations and worker costs before adding another.
 
-Shihipar uses a quiz before merging. When you hand a change to the person who will maintain it, ask them to predict what happens in a fresh example, then trace it together. If the subtitle editor handles the cut differently than they expected, you have a specific point in the explanation or the design to revisit.
+## Leave a shared computer usable
+
+Two investigations can be independent and still compete for the same machine. A person editing video may need to play the clip while agents work. Here is an instruction adapted from the [GPT-6.2 guide on shared machines](https://learn.chatgpt.com/guides/prompting-gpt-6-2-astra).
+
+> Coordinate builds and tests across workers. Leave CPU and memory available for the person using the computer. If a demanding job needs the whole machine, let it run alone. When you finish, stop background jobs you started that are no longer needed and remove your own unused temporary files.
+
+Try it with a preview server already running. Have the agent start a separate test server, render a temporary clip and save a final export. At handoff, the original preview should still work and the export should open. Check that the test server has stopped and the scratch clip is gone. If the user asked for a live demo, keep the requested server running and say how to stop it.
+
+## Keep project instructions lean
+
+Before adding a line to `AGENTS.md`, ask what a competent agent would miss after reading the code, tests and documentation. Keep the convention or workflow the project depends on. Leave routine implementation choices to the agent. ([OpenAI’s guidance on keeping `AGENTS.md` lean](https://learn.chatgpt.com/guides/prompting-gpt-6-2-astra))
+
+For the video editor, keep the location of the external reference clip and the playback check required for every export. Drop the list of components already visible in the source tree. Keep the details of tracing timestamps in the export skill, even if the permission to delegate applies project-wide. A preference for mail lookups that leave the active window in focus belongs in personal instructions.
+
+Apply the same test to inherited notes. An old “never retry” can turn yesterday’s sensible precaution into today’s stalled export. Find out what made a retry risky, keep any necessary approval for that action and let routine recovery proceed. ([Anthropic’s guidance on accumulated caution](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2))
+
+Also check the authority implied by the prompt. Anthropic found that describing Fable 5.2 as a long-term owner encouraged consolidation, sometimes with unrequested behavior changes omitted from the summary. A narrow fix needs a scope and a compatibility condition. Review the actual diff. [Anthropic, code ownership](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2)
+
+## Diagnose the harness before changing the prompt
+
+When a long run goes quiet, the model may have sent an update that the client discarded. In Anthropic’s Fable 5.2 integration, intermediate progress can arrive in a `thinking` block whose text is empty under the default display setting. Check the display setting and renderer first. If a person still waits through long stretches without news, count consecutive tool steps with no visible update and request a brief finding after such a stretch. A useful update tells the reader what changed or what decision is approaching. An unattended run has less need for narration. ([Anthropic’s prompting guide](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2))
+
+A model migration calls for the same kind of diagnosis. Replay familiar long tasks, identify a specific failure, change one instruction, and compare outcomes and cost. A visible token allowance can change how much Fable spends. An old instruction to treat a prior answer as settled can make it less willing to catch its own error. A strict sentence-length rule can make related ideas harder to follow. Each has an observable consequence you can check before carrying it forward. ([Anthropic’s prompting guide](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2))
+
+Some failures belong to the integration itself. With Fable 5.2, changing earlier messages, tools, or system instructions can invalidate preserved thinking and cause the Messages API to reject a resumed request. Keep ordinary history append-only and use supported mechanisms for compaction or instruction updates. A refusal has its own stop reason and may include a category. Inspect those fields so the caller can report what happened. Where a user needs an account of the reasoning, the guide describes supported summaries. These details apply to the documented Claude integration. For another runtime, inspect its own response format and conversation rules. ([Anthropic’s prompting guide](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2))
+
+## Check the handoff on a fresh case
+
+Show the reviewer the trim, the exported clip and any unresolved decision. Then ask them to predict what a different cut would do before playing it. If their prediction differs from the result, revisit the explanation or the rule. A reviewer who missed the entire work session should still be able to make that decision. [Shihipar, explainers and quizzes](https://claude.com/resources/articles/a-field-guide-to-claude-fable-finding-your-unknowns)
 
 ## References
 

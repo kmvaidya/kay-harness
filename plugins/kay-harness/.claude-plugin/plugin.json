@@ -1,6 +1,6 @@
 {
   "name": "kay-harness",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "author": { "name": "kay-harness" },
-  "description": "Delegate work, read a source, survey evidence and write for readers who skim."
+  "description": "Scope, delegate and resume agent work, recover from tool failures, test skills and safeguards, survey evidence and write for readers who skim."
 }

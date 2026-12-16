@@ -19,9 +19,11 @@ If the question was whether to include the source, you may already be done.
 
 ## Second pass — What could you tell someone else?
 
-Follow the argument and its evidence. Save detailed proofs for later. Inspect figures and captions, especially axes, units and uncertainty. Note questions for the author, unfamiliar terms and references worth following. If a method blocks understanding, read the relevant background.
+Follow the argument and its evidence. Save detailed proofs for later. Inspect figures and captions, especially axes, units and uncertainty. Note questions for the author, unfamiliar terms and references worth following.
 
 Explain the finding in your own words with its supporting evidence. Suppose a training centre reports that 80 of 100 students passed an exam. The chart caption says “within two attempts.” Now you can explain how many passed eventually. Can you tell how many passed on their first try?
+
+Before investing in a reconstruction, identify the gap. If the method is unfamiliar, read up on it and return. If the source reports only a combined score, look for the separate measurements. Reconstructing the calculation can explain the limits of the total, but it can’t recover missing observations.
 
 ## Third pass — Does the answer follow?
 

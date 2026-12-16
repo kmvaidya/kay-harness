@@ -4,7 +4,7 @@ Imagine a colleague skims your design note, sees “Imports are now automatic”
 
 What would your colleague have needed to see on page one?
 
-Expect many readers to make only one pass. A concise, comprehensive abstract and coherent headings give those readers a chance to understand the work. A single well-chosen figure can also convey the central idea.
+S. Keshav advises authors to expect that many readers will make only one pass. A concise, comprehensive abstract and coherent headings give those readers a chance to understand the work. A single well-chosen figure can also convey the central idea. ([Keshav, §2.1](https://svr-sk818-web.cl.cam.ac.uk/keshav/papers/07/paper-reading.pdf))
 
 Here’s how to apply that advice to the design note.
 
