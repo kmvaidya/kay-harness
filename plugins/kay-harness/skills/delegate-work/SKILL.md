@@ -3,11 +3,11 @@ name: delegate-work
 description: Use as the lead agent when deciding whether to delegate, preparing assignments for subagents or reconciling their findings.
 ---
 
-What evidence will the reviewer need to decide? Split substantial work only where each assignment can advance with the evidence in hand. Sequence dependent work after the result or decision it needs. A small correction may be easier to handle alone.
+What evidence will the reviewer need to decide? Where delegation is permitted, split substantial work only where each assignment can advance with the evidence in hand. Sequence dependent work after the result or decision it needs. A small correction may be easier to handle alone.
 
 ## Give each worker a question they can settle
 
-Write directly to each worker. Give a bounded question or change, enough context to start and the evidence to return. Say which property of a reference matters and how to test it in use. A still image shows a subtitle’s position. Playback across a cut tests timing.
+Write directly to each worker. Give a bounded question or change, enough context to start, limits on what they may do and the evidence to return. Say which property of a reference matters and how to test it in use. A still image shows a subtitle’s position. Playback across a cut tests timing.
 
 If the user can recognize a preference but can’t describe it, ask for alternatives on the same example. If they need help judging, ask for a demonstration of what goes wrong and why.
 

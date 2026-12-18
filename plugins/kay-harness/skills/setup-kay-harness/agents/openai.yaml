@@ -1,0 +1,5 @@
+interface:
+  display_name: "Set up Kay Harness"
+  short_description: "Preview and adapt Kay Harness to this app or project"
+policy:
+  allow_implicit_invocation: false

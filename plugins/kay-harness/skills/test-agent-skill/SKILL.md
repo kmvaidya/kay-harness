@@ -21,7 +21,7 @@ For example, two reports might describe the same trial. Also try two similar rep
 | Ordinary request with surrounding context | Does context change selection or the conclusion? |
 | Nearby request outside scope | Does a spelling fix launch an investigation? |
 
-Use fresh sessions. Hold model, effort, tools, permissions and starting files fixed across the comparison. Hide the condition from the grader. Save the answer alongside the trace, settings, inputs and skill version. Record outcome, process, style and efficiency separately. Count each completed command once and track retries, elapsed time and cost.
+Use fresh sessions. Hold model, effort, tools, permissions, other guidance and starting files fixed across the comparison. Hide the condition from the grader. Save the answer alongside the trace, settings, inputs and skill version. Record outcome, process, style and efficiency separately. Count each completed command once and track retries, elapsed time and cost.
 
 Check the client’s available instructions and load events. Mark unobservable selection or execution **unknown**. A good answer alone can’t establish skill use.
 

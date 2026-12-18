@@ -1,13 +1,13 @@
 ---
 name: write-for-skimming
-description: Draft or revise a document so readers can act on a quick skim and find the details they need.
+description: Draft or revise guidance, notices, recommendations or handoffs so readers can act on a quick skim and find the details they need.
 ---
 
-Start with the question a reader should be able to answer after one quick pass. A reviewer needs to know what a study found and when that finding holds. A festival ticket holder who hears about a venue change needs to know “Is my event moving, and is my ticket still good?”
+Respect the requested extent of the edit. A spelling correction leaves structure and conclusions alone. For actionable writing, start with the question a reader should be able to answer after one quick pass. A reviewer needs to know what a study found and when that finding holds. A festival ticket holder who hears about a venue change needs to know “Is my event moving, and is my ticket still good?”
 
 ## Make the opening enough for a reader who stops there
 
-Put the consequence in the title. Use the opening or abstract to give the central finding and any condition that would change its meaning. When the reader needs to act, give the action and explain why it follows.
+Put the consequence in the title or opening. Use the opening or abstract to give the central finding and any condition that would change its meaning. When the reader needs to act, give the action and explain why it follows. A short message may need only that opening.
 
 “Festival venue update” announces a topic. A more useful opening lets a ticket holder decide where to go.
 

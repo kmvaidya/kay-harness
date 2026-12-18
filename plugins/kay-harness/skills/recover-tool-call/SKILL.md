@@ -9,6 +9,7 @@ What could the first call have changed? A timeout means the caller stopped waiti
 
 - **Already in progress** — Save the identifier and follow the existing work.
 - **Complete** — Retrieve the result and check that it matches the requested input.
+- **Partly complete** — Verify which effects are durable. Continue only the missing portion if it is safe and authorized. If an import saved 97 rows and rejected three, correct and resubmit only the rejected rows.
 - **Confirmed no effect** — Address the cause before trying again within the agreed limits. Retrieve a missing input, correct an invalid one or back off for a temporary capacity problem.
 - **Still uncertain** — An empty lookup may reflect a delay. Check again within budget. A searchable reference alone gives no protection against duplicates.
 

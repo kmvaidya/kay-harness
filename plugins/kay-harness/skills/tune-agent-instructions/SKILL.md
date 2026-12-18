@@ -3,7 +3,7 @@ name: tune-agent-instructions
 description: Review project agent instructions, decide where to invite delegation, calibrate reasoning effort or diagnose agent behaviour before changing a prompt or migrating models.
 ---
 
-Identify the behaviour you want to change. What evidence would distinguish a missing instruction from a client problem, a model default or an unhelpful instruction already in place?
+Recover the request and expected behaviour. Locate the first observable divergence. Which guidance was available, which loaded, what did the agent do and what did the client display? Check missing inputs, failed calls, changed defaults and conflicting instructions before adding guidance.
 
 ## Keep instructions where they apply
 
@@ -15,7 +15,9 @@ Compare the same investigations with and without the invitation. Did workers fin
 
 ## Match effort to the investigation
 
-Identify the evidence that separates competing explanations. A brief answer can take a long investigation. If length is the issue, ask for brevity directly. Compare nearby settings on representative tasks and recalibrate after a model change. For worker effort, hold the lead and brief fixed, vary one worker and check whether the decisive observation reaches the lead. Compare decision quality, completion, time and combined tokens.
+Identify the evidence that separates competing explanations. A brief answer can take a long investigation. If length is the issue, ask for brevity directly. A single investigation may need only a judgment about effort.
+
+Before changing a default, compare representative tasks under matched conditions. Vary delegation or effort separately. For worker effort, hold the lead and brief fixed, vary one worker and check whether the decisive observation reaches the lead. Two solo runs leave handoff quality untested. Compare decision quality, completion, elapsed time, tokens and total cost including every worker. Repeat close comparisons and recalibrate after a model change.
 
 See the [model-specific examples](../delegate-work/references/working-with-a-coding-agent.md#match-reasoning-effort-to-the-investigation) before applying advice about particular effort levels or delegation defaults.
 

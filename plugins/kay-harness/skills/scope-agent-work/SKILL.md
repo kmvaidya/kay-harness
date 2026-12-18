@@ -1,6 +1,6 @@
 ---
 name: scope-agent-work
-description: Scope a coding agent’s assignment or review its handoff, including solo work. Decide what to clarify before implementation and how to demonstrate the result.
+description: Scope an agent’s assignment or review its handoff, including solo work. Decide what to clarify before implementation and how to demonstrate the result.
 ---
 
 Start with the review. What should someone be able to try, observe and decide? Inspect the existing implementation first. Point out the behaviour a reference gets right and how to test it in use. A toolbar icon needs to be recognizable at its actual size. An interactive control also needs a click.
@@ -10,7 +10,7 @@ Start with the review. What should someone be able to try, observe and decide? I
 Lead with the data model, interfaces and user-visible decisions. Leave routine mechanics open. Match the exercise to what the person knows.
 
 - **Known requirement** — State it and give a way to verify it.
-- **Unresolved choice** — Try a concrete case where the options behave differently. Ask the question that would most change the plan.
+- **Unresolved choice** — Try a concrete case where the options behave differently. Ask the question that would most change the plan. Unless the user has delegated that decision, wait for their answer before doing work that depends on it. Continue independent work within scope.
 - **Recognizable preference** — Show alternatives on the same input. Identify what drove the choice and try that criterion on a new example.
 - **Unfamiliar problem** — Demonstrate a failure and explain what to look for. Can the person spot it in another example?
 

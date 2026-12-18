@@ -23,7 +23,7 @@ For linked reports and other nonacademic sources, use the part of this method th
 
 Give each source two passes. Establish relevance, then examine the methods and evidence until you can explain the result. Record how you found each source separately from why you included it and what it adds. If several accounts depend on an overlooked study, bring it in and repeat. Two reports citing the same experiment give you two paths to one observation.
 
-Before combining results, check what each author counted. If a change breaks three tests and the sample catches one, the change was detected and two failures were missed. Which measure answers the user’s question?
+Before combining results, check methods, populations and what each author counted. Record partial overlap and contrary findings. When independence cannot be established, leave it open. If a change breaks three tests and the sample catches one, the change was detected and two failures were missed. Which measure answers the user’s question?
 
 ## Test a provisional answer
 
