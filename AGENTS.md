@@ -29,6 +29,14 @@ If additional work looks like a new version, **stop before starting it**, even i
 
 With approval, commit only the agreed files. Verify the version and contents in Git before proceeding. Keep the next version’s scope, tagging, pushing and publishing separate from that approval.
 
+## Update Kay’s private ChatGPT plugin with each approved stable release
+
+When Kay authorizes publishing a stable release here, also update [Kay Harness](https://chatgpt.com/plugins/plugins_6b24b03eee648191b34ba098fcc39238) in place from the verified release ZIP. Skip drafts and prereleases. GitHub publication alone won’t update this copy.
+
+1. Confirm the linked plugin is `kay-harness`, personal (`USER`) and `PRIVATE`. Compare its files and version with the release. Upload only a newer version. If already current, go straight to verification. Report conflicting changes before proceeding.
+2. Use Plugin Creator’s `update_plugin` with the current release ID as `expected_release_id`. Explicitly remove only files retired by the release, since omitted files persist. Preserve the audience.
+3. Read back the account version and contents. After sync, verify in a fresh Codex session that this plugin alone supplies each expected skill once. Report any gap separately. Don’t reinstall the marketplace copy or republish to fix a sync delay.
+
 ## Work in this checkout
 
 Start with what Kay can try or inspect. Read the relevant code, examples and tests. Identify the behaviour to preserve, the smallest case that would reveal a mistake and how to check it under real conditions. Lead plans with decisions that affect data, interfaces or user experience. Explain what a possible future use changes today and what it would cost. Keep implementation within the agreed scope.
