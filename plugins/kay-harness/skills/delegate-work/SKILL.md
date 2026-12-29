@@ -1,22 +1,30 @@
 ---
 name: delegate-work
-description: Use as the lead agent when deciding whether to delegate, preparing assignments for subagents or reconciling their findings.
+description: Decide whether and how to split substantial work across agents, prepare worker briefs, plan for review capacity or reconcile delegated findings.
 ---
 
-What evidence will the reviewer need to decide? Where delegation is permitted, split substantial work only where each assignment can advance with the evidence in hand. Sequence dependent work after the result or decision it needs. A small correction may be easier to handle alone.
+# Can the workers' reports answer the whole question?
+
+Where delegation is available and permitted, use helpers when substantial parts can advance independently and the gain warrants briefing and review. A spelling fix can stay with one agent. Keep an argument with one reader if it must be followed from start to finish.
+
+## What can start now?
+
+List what each job reads and changes, including decisions, shared services and output names. Settle prerequisites first. Two readers can check one draft. If edits must overlap review, use fixed copies and recheck affected findings.
+
+For drifting captions, one worker could trace edit timestamps and another the conversion to frames on export. Give both the same failing clip, or obtain a reproducible case first. If conversion depends on a timing rule still to be decided, wait for that rule.
+
+[Estimate the cost of the split](references/effort-and-capacity.md) when deciding how many helpers to use or comparing effort settings. Coordinate demanding jobs on a [shared machine](../manage-shared-resources/SKILL.md). Reserve capacity for the user and run a job that needs the whole machine alone. Have workers clean up only their own unneeded resources and preserve requested demos with stop instructions.
 
 ## Give each worker a question they can settle
 
-Write directly to each worker. Give a bounded question or change, enough context to start, limits on what they may do and the evidence to return. Say which property of a reference matters and how to test it in use. A still image shows a subtitle’s position. Playback across a cut tests timing.
+Write directly to each worker. State the question, inputs, permitted changes and evidence to return. Separate the user's words from assumptions you added. For findings that must fit together, specify a common case or revision and where to compare observations. If the user asked to review the briefs, show them and wait before dispatch.
 
-If the user can recognize a preference but can’t describe it, ask for alternatives on the same example. If they need help judging, ask for a demonstration of what goes wrong and why.
+Ask for evidence the [user can judge](references/working-with-a-coding-agent.md#choose-what-will-help-the-person-decide). Compare treatments of the same frame for a visual preference. Ask for playback through a cut to demonstrate a timing fault.
 
-When findings must fit together, specify a shared input and where to compare observations. If the input is missing, provide a reproducible example or obtain it first. In the [timestamp example](references/working-with-a-coding-agent.md#when-to-put-use-subagents-as-needed-in-agentsmd), both workers trace the same clip so the lead can locate the first disagreement.
+Check which conditions reach the person doing the work. Include relevant limits missing from their instructions. For a survey of park entry fees, ask for each official page and the line naming the requested vehicle category. Verify the list of parks and any limit on the combined report yourself.
 
-If the user asks to review the briefs, present them and wait before dispatch.
+For conflicting deadlines across chapters, request every deadline with its location. Two verdicts of “consistent” can both be true locally. To test the split, plant one conflict inside a chapter and another across chapters in a test copy.
 
-## Coordinate execution and reconcile the evidence
+## Reconcile before recommending a change
 
-Independent questions may still compete for one machine. Coordinate builds and tests to leave CPU and memory for the user. Run a demanding job alone if it needs the whole machine. Stop only unneeded jobs you started and remove your own unused temporary files. Preserve existing processes, deliverables and requested demos. Say how to stop a demo left running.
-
-Compare the observations before recommending a change. Which explanation fits the combined evidence? Show the reviewer how to try the result, explain the decision it supports and flag anything still unresolved.
+Check the returned evidence against the original request. Compare the same observations at the same point, such as the first frame where caption times diverge. [Recheck combined edits](../resume-work/references/overlapping-work.md) against both original needs. Show which finding changed the recommendation, how to try the result and what remains disputed or unverified.

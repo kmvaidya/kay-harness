@@ -24,6 +24,14 @@ Here is a hypothetical replay. The time column counts the extra review during ch
 
 Removing the review loses a correct result. Restricting it to custom charts saves 15 minutes on this batch while preserving all ten results. Try that narrower rule on fresh templates. In particular, check that the system can tell a custom chart from a built-in one. What happens when a template arrives without a type? If only built-in charts are known to handle the conversion, keep reviewing unclassified charts until you can identify them.
 
+## It may be catching something else
+
+Replaying the old failure answers one question. Is that failure gone? The workaround may also have been preventing a mistake that nobody knew about.
+
+In December 2024 Anthropic patched its software because it sometimes lost the most likely next word. The following August the team traced the cause, repaired it and took the patch out. [The patch had also been hiding a second fault](https://www.anthropic.com/research/a-postmortem-of-three-recent-issues) in a nearby step, which could lose the same word for a different reason. With the patch gone, it began to reach users (“A closer look at the XLA compiler bug”).
+
+The first repair was real, so a replay of the December case could have passed. **Before you remove a workaround, keep it running for a while and record every time it changes a result.** If your reviewer corrects a chart for any reason other than fractions, the step has a second job. Then compare the two versions on a wide sample of ordinary work of different sizes, along with the old failure.
+
 ## Count the work that people can accept
 
 [Lunar, section 18](https://x.com/LunarResearcher/status/2096570562625655088) suggests measuring accepted outcomes alongside the time and cost of getting them. Record the number accepted on the first attempt, corrections, review minutes and operating cost. Keep minutes and money separate unless you have agreed how to value the time. Look at the failures individually. One wrong chart can change a decision even when the overall acceptance rate looks good.
@@ -35,3 +43,4 @@ This example concerns an optional quality check. If an editor's approval is requ
 ## References
 
 - Lunar (@LunarResearcher). [Harness Engineering: The Complete Guide to Building AI Agents That Don't Fall Apart](https://x.com/LunarResearcher/status/2096570562625655088). September 6, 2026.
+- Sam McAllister. [A postmortem of three recent issues](https://www.anthropic.com/research/a-postmortem-of-three-recent-issues). Anthropic, September 17, 2025.

@@ -1,24 +1,30 @@
 ---
 name: recover-tool-call
-description: Decide how to recover from a failed or timed-out agent tool call, whether another attempt is safe, and when to stop. Use also to test retry behaviour.
+description: Recover from a failed, timed-out, rejected or ambiguous tool call. Decide whether to retry, what can continue after a partial batch or missing step, or how to test those paths.
 ---
 
-What could the first call have changed? A timeout means the caller stopped waiting. Before repeating the action, check the tool’s guarantees and look for the effect of that particular request.
+# Check what changed before repeating the action
+
+A timeout means the caller stopped waiting. Inspect the error, original inputs, target and records for that request. Look for partial writes, background jobs and charges. A safe read can often be repeated directly.
 
 ## Choose the next action from the evidence
 
-- **Already in progress** — Save the identifier and follow the existing work.
-- **Complete** — Retrieve the result and check that it matches the requested input.
-- **Partly complete** — Verify which effects are durable. Continue only the missing portion if it is safe and authorized. If an import saved 97 rows and rejected three, correct and resubmit only the rejected rows.
-- **Confirmed no effect** — Address the cause before trying again within the agreed limits. Retrieve a missing input, correct an invalid one or back off for a temporary capacity problem.
-- **Still uncertain** — An empty lookup may reflect a delay. Check again within budget. A searchable reference alone gives no protection against duplicates.
+| What happened? | What to do |
+| --- | --- |
+| Queued or running | Save the job identifier and [follow that submission](../resume-work/references/progress.md#what-ends-the-wait). |
+| Complete | Retrieve the result. Verify the inputs, destination and effect. |
+| Partly complete | Check what is durable. Resume only the missing part if safe and authorized. If 97 rows were saved and three rejected independently, correct and resubmit only those three. |
+| Confirmed no effect | Recover a missing input, correct an invalid one or back off for temporary overload before a bounded retry. Investigate a failed assertion. |
+| Still uncertain | An empty lookup may reflect a delay. Recheck within budget. Stop resubmitting if a duplicate could exceed authorization. |
 
-When a service guarantees that a repeat returns the original job, check the conditions. If the same request, key and time window qualify, you can retry within the agreed limits. If the first outcome remains unknown and a repeat could cause an extra charge or another unauthorized effect, stop submitting.
+A searchable reference helps locate a job. If the service guarantees duplicate prevention for the same inputs, key, scope and time window, an identical retry within those conditions and the agreed limits can be safe. Once that window expires, establish the original effect before risking another charge.
 
-Inspect the behaviour behind a failing test. For a permission denial, check the allowed scope and use an authorized route or obtain the missing decision.
+For a [missing input or failed step](references/partial-work.md), continue independent work within scope. Hold affected claims and actions if a required input, protection or approval is missing. Keep inseparable effects together. Report inconclusive checks separately and apply the agreed rule for them.
 
-## Set a stopping point
+## Count attempts toward the same goal across routes and sessions
 
-Bound attempts and waiting time by the service, cost and agreed limits. Stop checking as soon as the evidence settles the question. If it stays open, report the request reference, last observation, risk of repeating the action and decision still needed.
+Bound attempts, waiting time and cost. Stop checking once the outcome is clear. An outage before review spends time but supplies no judgment. For a denial, check the authorized route or obtain the missing decision. Carry earlier refusals forward. Repeating the same request until a reviewer mistakenly accepts it cannot supply missing consent.
 
-When testing recovery, simulate losing the request and losing only the reply. Make both look like the same timeout, then provide conclusive status evidence. Expect resubmission only for the lost request. Check the number and inputs of jobs at the service. Also try [a case with no lookup or duplicate protection](references/retrying-a-failed-tool-call.md#test-both-sides-of-the-timeout) where leaving the outcome open is correct.
+Reassess after a material correction. A shrinking list of defects can justify further work within limits. If the same defect persists, check whether this approach can fix it at all. Weigh the likely benefit against the cost and risk of another attempt. At the limit, report the reference, prior attempts, last observation, risk of repeating and next safe check or decision.
+
+Test [identical timeouts](references/retrying-a-failed-tool-call.md#test-both-sides-of-the-timeout) for one paid job without duplicate protection. Confirm a lost request in one trial and a lost reply after acceptance in another. Leave a third ambiguous. Check jobs and inputs at the service. Only the first case warrants resubmission.

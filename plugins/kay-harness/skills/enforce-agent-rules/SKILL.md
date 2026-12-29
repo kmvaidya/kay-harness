@@ -1,20 +1,28 @@
 ---
 name: enforce-agent-rules
-description: Decide which parts of an agent rule need guidance, review, validation or a tool permission check, and test whether each control prevents the intended mistake.
+description: Check approval, access and what disabling a tool actually stops. Decide which parts of a rule need judgment, validation or enforcement, including for shared accounts and unattended jobs.
 ---
 
 State the requested outcome, limits on action and evidence of success. If the agent forgot the instruction, what would still prevent the mistake?
 
 ## Split the rule into decisions
 
-- **Judgment** — Show what good work looks like and give the reviewer a concrete question. Can a customer tell which setting to change?
-- **Checkable properties** — Use a template to expose omissions and validate the result while it can still be corrected. Try a missing value and a valid but irrelevant one. A real ticket number can pass a lookup even when its text fails to support the claim. Put that evidence beside the claim for review.
-- **Permission to act** — Before acting, check that required approval covers the actual action, destination and relevant version. Where enforcement is required, have each route independently verify that approval before making the change, even on the first run. Report any unchecked route. Keep permitted work available while waiting.
+- **Judgment** — Show what good work looks like and put the evidence beside the claim. Can the reader tell which setting to change? Does the cited ticket actually support that advice?
+- **Checkable properties** — Expose omissions and validate while a correction is possible. Try a missing ticket and a real but irrelevant one. Only the first should fail a check for a registered number.
+- **Authority** — Check the decision before the effect, even on the first run. Who could refuse, what did they see and what could their refusal stop? A receipt or a late veto may leave an earlier write untouched.
 
-A brief and review may suffice for a one-off private draft. A recurring omission can justify an automated check. The [release note example](references/enforcing-agent-rules-in-code.md#split-the-instruction-into-decisions) shows how a single instruction can call for all three kinds of decision.
+A brief and review may suffice for a private draft. A recurring omission can justify automated validation. The [release note](references/enforcing-agent-rules-in-code.md#split-the-instruction-into-decisions) needs all three decisions.
 
-## Test where the change happens
+## Does this approval cover the action?
 
-In a test setting, record the initial state. Try an unauthorized change through each route that can make it. Verify the refusal identifies the missing condition and leaves the target unchanged. Vary whatever the approval covers, such as the version or destination, to test its limits.
+Check the original request through any handoffs. Match the action, items, destination, account, relevant version, occasion and cumulative amount. Verify decisive qualifiers. “Latest approved draft” requires knowing the alternatives. Unchanged command text can point to a changed script. Check what the trusted comparison covers and whether approval allows the reference to change. Test correctness separately.
 
-Then exercise an authorized case. Confirm the intended change occurred once at the right target and the returned result lets a reader verify it. Check that permitted actions such as preview still work when the restricted action is refused.
+Before unattended work, locate unanswered decisions and dependencies. Seek the specific decisions while someone can answer. If nobody can, hold the affected actions and dependent steps, including claims like “customer notified”. Complete independent authorized work such as drafting. Report both lists. Keep any explicit advance authority within its scope.
+
+## Test the control on each route
+
+Use an authorized, isolated fixture. Record initial state. On each route, including scheduled delivery, try missing approval and approval for a different version or recipient. Check the target while pending and after refusal. Identify who declined. An agent obeying a read-only request leaves the tool's own limits untested.
+
+Where enforcement is required, verify the tool checks the actual decision independently before acting. Check that refusal explains the missing condition and nothing changed, preview remains available and an authorized request succeeds once at the right destination. Name untested routes. Guidance alone cannot enforce a limit.
+
+For delegated access, new exceptions or a switch that promises to stop an effect, [trace the remaining access](references/access.md).

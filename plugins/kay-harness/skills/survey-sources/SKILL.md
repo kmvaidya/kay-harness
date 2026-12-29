@@ -1,27 +1,31 @@
 ---
 name: survey-sources
-description: Plan or conduct a literature review, survey linked sources for independent evidence and gaps, or explain which source could change a recommendation.
+description: Plan or conduct a literature review, check whether reports are independent, trace a missing source through search and notes, or choose the next source for a recommendation.
 ---
 
-Frame the user’s question precisely enough to rule sources in or out. What would a source have to measure to change the answer? If the question is whether a smaller test suite saves time without missing failures, a review of speed alone leaves half the question open.
+What would a source have to measure to change the answer? To judge whether a smaller test suite saves time without missing failures, a review of speed alone leaves half the question open.
 
-Sometimes a link suggests the question first. If two reports give different names to what looks like one dataset, check the underlying records to see which experiments actually share data.
+Sometimes a link suggests the question first. If two reports give different names to what looks like one dataset, check the underlying records to see which experiments actually share data. For a bounded lookup, stop once the requested fact is supported.
+
+If a report lost a decisive fact, [trace its path](references/missing-evidence.md) from discovery through the passage received, separate notes, merged text and final use. A citation can survive even when the table never arrived. Locate the last step where the meaning was intact. Leave unobserved steps open. For repeated search misses, [check where known answers rank](references/missing-evidence.md#when-should-you-search-again).
 
 ## Find a way into the field
 
-For a literature review, use an academic search engine to find three to five recent, highly cited papers on the question. Skim their abstracts, introductions, headings, conclusions and references, then read their related work sections. Try the terms the authors use in your next search.
+Within the permitted sources, start a literature review with an academic search for a few recent, highly cited papers on the question, typically three to five. Skim their abstracts, introductions, headings, conclusions and references, then read their related work sections. Try the terms the authors use in your next search.
 
-If they point to a recent survey, read it against the whole question. That survey may be enough. If it establishes only how much time was saved, narrow the next search to the failures that went undetected.
+If they point to a recent survey, check whether it settles the whole question. If so, stop. If it covers only speed, search for the failures that went undetected.
 
 ## Follow the evidence back and the authors forward
 
-For papers, compare bibliographies. Set aside frequently cited papers and identify recurring researchers. Look up where they have published recently, then scan those conferences’ latest proceedings for work the older bibliographies could not contain. Combine these newer papers with the earlier ones you set aside.
+Compare bibliographies. Collect frequently cited papers and identify recurring researchers. Find where they publish now and scan those conferences’ latest proceedings for work the older bibliographies could not contain.
 
-For linked reports and other nonacademic sources, use the part of this method the trail supports. For example, if three local reports quote the same poll, find the poll and check for more recent work by its authors.
+If three local reports quote the same poll, find the poll. Look for replications, corrections and later work by its authors.
 
 ## Decide which findings belong together
 
-Give each source two passes. Establish relevance, then examine the methods and evidence until you can explain the result. Record how you found each source separately from why you included it and what it adds. If several accounts depend on an overlooked study, bring it in and repeat. Two reports citing the same experiment give you two paths to one observation.
+Establish relevance first. For retained sources, examine the methods and evidence until you can explain the result. Record how you found each source separately from why you included it and what it adds. If several accounts depend on an overlooked study, bring it in and repeat.
+
+Ask what each source independently checked. Would a false guess appear in a search page title just as readily? Seek evidence beyond the query. A helper quoting a supplier still gives you the supplier's claim. Keep both citations for two reports of one experiment and count the experiment once. Similar scores alone cannot show that two experiments share data.
 
 Before combining results, check methods, populations and what each author counted. Record partial overlap and contrary findings. When independence cannot be established, leave it open. If a change breaks three tests and the sample catches one, the change was detected and two failures were missed. Which measure answers the user’s question?
 

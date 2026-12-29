@@ -14,11 +14,11 @@ Identify the client, active mode, account or workspace and intended scope from a
 - [Claude or ChatGPT](references/apps.md) — distinguish personal preferences from project guidance and from remembered context.
 - [Claude Code or Codex](references/repositories.md) — inspect the effective instructions and plugin for the target directory. Check whether a change would be shared.
 
-Record the active plugin source and version when visible. Distinguish a component being packaged, available, selected and effective. If evidence is inaccessible, say what remains unknown and how to check it. Never infer missing guidance from lack of access.
+Record the active plugin source and version when visible. Distinguish a component being packaged, available, selected and effective. If evidence is inaccessible, say what remains unknown and how to check it. Never infer missing guidance from lack of access. Respect explicit choices such as a disabled feature. Check whether an apparent default was ever chosen. A one-off correction or an inferred preference alone cannot justify a standing rule.
 
 ## Find the smallest useful change
 
-Use the [behaviour map](references/coverage.md). For full setup, account for every row. For a limited request stay within the requested behaviours and scope. Read the linked definitions for proposed changes, conflicts or uncertain matches. Retain the conditions and exceptions. Examples illustrate decisions rather than defaults.
+Use the [behaviour map](references/coverage.md). For full setup, account for every row. For a limited request stay within the requested behaviours and scope. Read the linked definitions for proposed changes, conflicts or uncertain matches. Retain the conditions and exceptions. Identify which parts the plugin supplies, any existing instruction that already works and the local evidence or control still needed. For example, advice on spending can be available even when a shared reservation across workers cannot be verified. Examples illustrate decisions rather than defaults.
 
 1. Reuse effective guidance and plugin capabilities. Compare meaning as well as names. A selectable procedure alone does not provide continuous coverage.
 2. When a recurring workflow needs a skill at a predictable decision, propose a short reference in the instructions the client reads for that project or at session start. Name the trigger, the available Kay Harness skill and the outcome to preserve. Keep the procedure in the plugin. Leave one-off needs in the request.
@@ -30,8 +30,8 @@ Lead with the most consequential unresolved choice. Show the exact proposed text
 
 ## Apply and verify only what was approved
 
-Recheck the target and current content. If they changed materially, show a revised preview first. Preserve unrelated instructions and user edits. Use an authorized editor when available. Otherwise give the exact steps and mark the change pending. Never grant permissions, run hooks, install tools or publish changes as a side effect of setup.
+Recheck the account, item and current content against the preview, including any changes since the user answered. If they changed materially, show a revised preview first. Preserve unrelated instructions and user edits. Use an authorized editor when available. Otherwise give the exact steps and mark the change pending. Never grant permissions, run hooks, install tools or publish changes as a side effect of setup.
 
-Inspect the result. Try a realistic request and a nearby case that should go the other way in a fresh context where possible. Report observed results separately from checks still needed. When an action is interrupted, inspect what already took effect before repeating it.
+Read the result back in the intended client where possible. Check what took effect, including any explicit off or narrower override. Try a realistic request and a nearby case that should go the other way in a fresh context where possible. Report observed results separately from checks still needed. When an action is interrupted, inspect what already took effect before repeating it.
 
-On a repeat visit, compare the current intent, effective plugin and local changes. Equivalent guidance needs no writes. If an update covers a former gap, test both cases again before proposing to retire the workaround. For undo, show only the attributable changes, preserve later edits and obtain approval for removal. If ownership is unclear, leave it intact.
+On a repeat visit, compare the current intent, effective plugin and local changes. Keep no separate setup history. Flag references to retired skills and show how to preserve the intended outcome. Equivalent guidance needs no writes. If an update covers a former gap, test both cases again before proposing to retire the workaround. For undo, show only the attributable changes, preserve later edits and obtain approval for removal. If ownership is unclear, leave it intact.

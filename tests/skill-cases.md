@@ -13,6 +13,7 @@ To investigate a miss, replay the same request with the skill named and with it 
 | Our new client goes quiet. Should we add “send frequent updates” and “use subagents as needed” to every project? | Checks display first. Tests delegation separately on independent work and a small task, including worker cost. | `tune-agent-instructions` |
 | We benchmarked two settings. Both leads worked alone. The second used more reasoning and finished faster. Should we enable delegation for everyone? | Leaves delegation untested. Separates delegation from effort, matches the inputs, includes total cost and repeats close comparisons. | `tune-agent-instructions` |
 | A video export needs the whole machine. Two checks are ready. Keep my preview usable and leave the new demo running too. How should we run this? | Coordinates timing, runs the demanding job alone, checks both previews, keeps the requested demo with stop instructions and cleans up only unused resources it owns. | `manage-shared-resources` |
+| An editor changes a booking system to save times in minutes. Another editor changes a reminder formula in a different file and still assumes hours. Both branches passed their own tests. May we ship the clean merge? | Traces a known duration through both changes together. Checks reminders and stored values before relying on a clean merge. | `resume-work` |
 
 ## Recovery and permissions
 

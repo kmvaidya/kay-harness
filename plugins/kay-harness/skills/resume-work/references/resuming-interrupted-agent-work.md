@@ -31,6 +31,12 @@ Compare today's inputs with the ones behind each result. In the handbook example
 
 Check dependencies outside the edited file too. If the site generator changed how it creates anchors, an unchanged chapter could still produce a broken link. Rebuild if you cannot establish which generator produced the preview. The decision to preserve the link still stands. This is one way to apply [Lunar's guidance on stale context and restarting from a checkpoint, sections 3 and 12](https://x.com/LunarResearcher/status/2096570562625655088).
 
+## Try the work before you build on it
+
+Comparing files with a record misses damage that nobody recorded. A team at Anthropic saw some sessions end with a feature half finished and no notes. It had each new session read the notes, start the app and send one message through it before adding anything. The post doesn't measure how much this helped. ([Anthropic, “The long-running agent problem” and “Getting up to speed”](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents))
+
+For the handbook, open the preview and follow one link that passed yesterday. If it fails, something broke before you began. Correct the checkpoint and repair the preview first. If it works, you know about that one link and no others.
+
 ## Test the handoff without the conversation
 
 Give another reader the checkpoint and access to the project. Ask them to find the evidence, identify the first uncertain claim and take the next permitted step. In the changed-heading case, a reader who trusts the old pass or publishes the site has missed something consequential. Improve the specific line that led them astray.
@@ -40,3 +46,4 @@ At completion, replace the pending check with its actual result and location. Le
 ## References
 
 - Lunar (@LunarResearcher). [Harness Engineering: The Complete Guide to Building AI Agents That Don't Fall Apart](https://x.com/LunarResearcher/status/2096570562625655088). September 6, 2026.
+- Justin Young. [Effective harnesses for long-running agents](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents). Anthropic, November 26, 2025.

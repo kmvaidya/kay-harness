@@ -1,9 +1,9 @@
 ---
 name: read-source
-description: Read a document to judge relevance, check what it supports or reconstruct how a conclusion was reached.
+description: Read a document to judge relevance, check whether a quotation, table or figure supports a claim, or reconstruct how a conclusion was reached.
 ---
 
-Use up to three passes. A quick skim might settle whether a report belongs in a survey. Whether its headline number answers your question may take a reconstruction. Before each pass, name the question that remains. Stop when you can answer it or identify the missing evidence.
+Use up to three passes. Before each, name the question that remains. Stop when you can answer it or identify the missing evidence.
 
 ## First pass — Is this source relevant?
 
@@ -19,11 +19,17 @@ If the question was whether to include the source, you may already be done.
 
 ## Second pass — What could you tell someone else?
 
-Follow the argument and its evidence. Save detailed proofs for later. Inspect figures and captions, especially axes, units and uncertainty. Note questions for the author, unfamiliar terms and references worth following.
+Split the claim into parts a reader could challenge. Match each part to the argument, methods or original records. Read around a quotation. Does it state the author's finding or describe someone else's conjecture? For a claim of absence, explain where and how you looked.
 
-Explain the finding in your own words with its supporting evidence. Suppose a training centre reports that 80 of 100 students passed an exam. The chart caption says “within two attempts.” Now you can explain how many passed eventually. Can you tell how many passed on their first try?
+- Take a table value with its row, column, units and footnotes. A genuine heading alone can establish the period without establishing the amount.
+- Inspect figures and captions for axes, labels and uncertainty. If a copy lost detail, open the original. Enlarge captured detail, keeping the axis position in view. Crop the dimension that limits enlargement first. If the original never recorded the detail, seek a new measurement. Generated detail cannot supply evidence.
+- Separate what the source says from what you infer. If volunteers gained more, calling the programme the cause requires ruling out differences in who volunteered. Applying the result elsewhere needs a reason to expect similar conditions. State the extra assumptions or narrow the claim.
 
-Before investing in a reconstruction, identify the gap. If the method is unfamiliar, read up on it and return. If the source reports only a combined score, look for the separate measurements. Reconstructing the calculation can explain the limits of the total, but it can’t recover missing observations.
+Distinguish support from truth. A valid quotation can report a flawed test. Save detailed proofs for later. Note questions for the author, unfamiliar terms and references worth following.
+
+Explain the finding in your own words with its conditions intact. Suppose a training centre reports that 80 of 100 students passed an exam. The caption says “within two attempts.” Can you tell how many passed on their first try?
+
+If the method is unfamiliar, read up on it and return. For a combined score, seek the separate measurements. Reconstructing the calculation can explain the limits of the total without recovering missing observations.
 
 ## Third pass — Does the answer follow?
 

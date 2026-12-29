@@ -1,15 +1,17 @@
 ---
 name: review-workaround
-description: Decide whether to keep, narrow or retire an optional workaround in an agent harness by replaying the failure it was added to prevent.
+description: Decide whether to keep, narrow or retire an optional workaround after a fix or a quiet period. Check which failures the extra step still prevents.
 ---
 
-Find the original failure and expected result. What has changed in the model, tools or workload? Which inputs does that change cover? A quiet month may just mean nobody supplied the problem input.
+Find the original failure and expected result. What has changed in the model, tools or workload? Which inputs does that change cover? Count actual opportunities for the fault, including rare cycles and indirect uses. A quiet month may just mean nobody supplied the problem input.
+
+**Watch the step while it still runs.** Record each change it makes and why, across ordinary jobs of different sizes. A reviewer who used to correct units might [also fix swapped labels](references/retiring-a-harness-workaround.md#it-may-be-catching-something-else). Keep that protection until a replacement catches the second fault too.
 
 Keep required permissions and approvals in force throughout the comparison. A record of good results can inform an optional quality check. It grants no additional authority.
 
 ## Compare three choices on the same work
 
-Prepare expected results independently of the workaround. Use the current agent and tools to replay the same inputs with the workaround everywhere, nowhere and only where it might still help. Include the original failure and a nearby case where applying the correction would be wrong.
+Prepare expected results independently of the workaround. Use the current agent and tools to replay the same inputs with the workaround everywhere, nowhere and only where it might still help. Include the original failure, a nearby case where applying the correction would be wrong and an input the narrower rule cannot classify.
 
 Inspect the final results against the expectations. Count first-attempt acceptances and corrections. Separate routine review time from the cost of running the experiment. Report operating cost and time separately unless a conversion was agreed. Which individual error would change a decision even if the average looks good?
 

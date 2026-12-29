@@ -61,10 +61,12 @@ class PluginTests(unittest.TestCase):
         self.assertIn("setup-kay-harness", names)
         self.assertEqual(names, {path.name for path in SKILLS.iterdir() if path.is_dir()})
 
-    def test_setup_carries_the_approved_set_and_routes_to_existing_skills(self):
+    def test_setup_carries_the_approved_set(self):
         approved = {path.name for path in BEHAVIOURS.glob("B*.md")}
-        self.assertEqual({name.split("-")[0] for name in approved},
-                         {f"B{i:02}" for i in range(1, 17)})
+        self.assertCountEqual(
+            [name.split("-")[0] for name in approved],
+            [f"B{i:02}" for i in range(1, 35)],
+        )
         self.assertCountEqual(
             re.findall(r"\]\((B[^)]+\.md)\)", read(BEHAVIOURS / "README.md")), approved
         )
@@ -72,26 +74,73 @@ class PluginTests(unittest.TestCase):
         self.assertEqual({path.name for path in bundled.iterdir()}, approved)
         for name in approved:
             with self.subTest(behaviour=name):
-                self.assertEqual(read(bundled / name), read(BEHAVIOURS / name))
+                self.assertEqual((bundled / name).read_bytes(), (BEHAVIOURS / name).read_bytes())
+
+    def test_map_covers_each_definition_and_all_named_procedures(self):
+        approved = [path.name for path in BEHAVIOURS.glob("B*.md")]
         rows = re.findall(
-            r"\[(B\d+) [^]]+\]\(behaviours/([^)]+)\) \| `([^`]+)`",
-            read(REFERENCES / "coverage.md"),
+            r"^\| \[(B\d+) [^\]]+\]\(behaviours/([^)]+)\) \| ([^|]+) \| ([^|]+) \|$",
+            read(REFERENCES / "coverage.md"), re.MULTILINE,
         )
-        self.assertCountEqual([name for _, name, _ in rows], approved)
-        for identifier, name, skill in rows:
-            self.assertEqual(identifier, name.split("-")[0])
-            self.assertTrue((SKILLS / skill / "SKILL.md").is_file(), skill)
+        self.assertCountEqual([name for _, name, _, _ in rows], approved)
+        available = {path.parent.name for path in SKILLS.glob("*/SKILL.md")} - {SETUP.name}
+        mapped = set()
+        for identifier, name, guidance, check in rows:
+            with self.subTest(behaviour=identifier):
+                self.assertEqual(identifier, name.split("-")[0])
+                self.assertTrue(check.strip())
+                # Allow instruction-only rows. Check every named procedure in shared rows.
+                for skill in guidance.split(", "):
+                    if skill == "Instructions only":
+                        continue
+                    self.assertRegex(skill, r"^`[a-z0-9-]+`$")
+                    self.assertIn(skill[1:-1], available)
+                    mapped.add(skill[1:-1])
+        self.assertEqual(mapped, available)
+
+    def test_each_behaviour_has_two_distinct_replay_requests(self):
+        cases = {}
+        for line in read(ROOT / "tests/behaviour-pairs.md").splitlines():
+            if line.startswith("| B"):
+                identifier, request, a, b, criteria = line.strip("|").split("|")
+                self.assertNotIn(identifier.strip(), cases)
+                self.assertTrue(all(part.strip() for part in (request, a, b, criteria)))
+                self.assertNotEqual(a.strip(), b.strip())
+                cases[identifier.strip()] = criteria
+        self.assertCountEqual(cases, [p.name.split("-")[0] for p in BEHAVIOURS.glob("B*.md")])
 
     def test_references_work_in_the_standalone_package(self):
-        for doc in PLUGIN.rglob("*.md"):
+        docs = set(PLUGIN.rglob("*.md"))
+        links = {}
+        for doc in docs:
             base = SETUP if doc.is_relative_to(SETUP) else PLUGIN
+            links[doc] = set()
             for link in re.findall(r"\]\(([^)]+)\)", read(doc)):
-                target = link.partition("#")[0]
-                if target and not target.startswith(("https://", "http://")):
-                    with self.subTest(document=doc.name, link=link):
-                        path = (doc.parent / target).resolve()
-                        self.assertTrue(path.is_relative_to(base))
-                        self.assertTrue(path.is_file())
+                if link.startswith(("https://", "http://")):
+                    continue
+                target, _, anchor = link.partition("#")
+                with self.subTest(document=doc.name, link=link):
+                    path = (doc.parent / target).resolve() if target else doc
+                    self.assertTrue(path.is_relative_to(base))
+                    self.assertTrue(path.is_file())
+                    if not doc.is_relative_to(SETUP):
+                        self.assertFalse(path.is_relative_to(SETUP))
+                    links[doc].add(path)
+                    if anchor:
+                        headings = re.findall(r"^#{1,6} (.+)$", read(path), re.MULTILINE)
+                        slugs = {re.sub(r"[^\w -]", "", h.lower()).replace(" ", "-")
+                                 for h in headings}
+                        self.assertIn(anchor, slugs)
+
+        # An orphaned reference exists in the ZIP but no skill can reach it.
+        pending = list(SKILLS.glob("*/SKILL.md"))
+        seen = set()
+        while pending:
+            path = pending.pop()
+            if path not in seen:
+                seen.add(path)
+                pending.extend(links.get(path, ()))
+        self.assertFalse(docs - seen, docs - seen)
 
 
 if __name__ == "__main__":

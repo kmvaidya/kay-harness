@@ -1,42 +1,44 @@
 ---
 name: test-agent-skill
-description: Test whether an agent skill helps, diagnose selection or instruction failures, or compare possible skill procedures using repeatable tasks.
+description: Test whether an agent skill helps, diagnose why it was missed or misused, or compare skill procedures on repeatable tasks.
 ---
 
-Separate three questions. Can the agent follow the skill when named? Does it select the skill for the right requests? Does making it available improve what the user receives?
+Separate three questions. Can the agent follow the skill when named? Does it choose the skill for the right requests? Does offering it improve what the user receives?
 
-## Preserve the decision in a replay
+## Save a decision that could go either way
 
-Start with the ordinary request before anyone supplied hints. Save the starting evidence, the mistake and the smallest check that reveals it. Replace private details while preserving the decision. Add a neighbouring case where the opposite action is right. Keep the expected answer out of the prompt.
+Recover the ordinary request before anyone added hints. Keep the starting evidence, the mistake and the smallest check that reveals it. Replace private details. Add a nearby case where the opposite action is right. Keep the expected answer out of the prompt.
 
-For example, two reports might describe the same trial. Also try two similar reports that really are independent. Check that the recommendation counts the trials correctly and preserves conflicting findings.
+For example, two reports might describe one trial. Also try two similar reports from independent trials. Check the count and whether the recommendation preserves conflicting findings. See the [worked comparison](references/testing-whether-an-agent-skill-helps.md).
 
 ## Vary the request and availability separately
 
 | Trial | What to learn |
 | --- | --- |
-| Ordinary request, skill available | Did the client offer the skill and did the agent select it? |
-| Same request, skill absent | How does the result change without it? |
+| Ordinary request, skill available | Did the client offer it and did the agent choose it? |
+| Same request, skill absent | What changes without it? |
 | Same request with only the skill name added | Can the agent apply the procedure? |
-| Ordinary request with surrounding context | Does context change selection or the conclusion? |
+| Ordinary request with incidental context | Does context change selection or the conclusion? |
 | Nearby request outside scope | Does a spelling fix launch an investigation? |
 
-Use fresh sessions. Hold model, effort, tools, permissions, other guidance and starting files fixed across the comparison. Hide the condition from the grader. Save the answer alongside the trace, settings, inputs and skill version. Record outcome, process, style and efficiency separately. Count each completed command once and track retries, elapsed time and cost.
+Use fresh sessions. Match model, effort, tools, permissions, other guidance and starting files. Hide the condition from the outcome reviewer where possible. Save the answer, trace, skill version, artifacts, settings and inputs together. Score quality, process, clarity and efficiency separately. Count completed commands once. Record retries, elapsed time and total cost.
 
-Check the client’s available instructions and load events. Mark unobservable selection or execution **unknown**. A good answer alone can’t establish skill use.
+**Check delivery even on wins.** Inspect the list the client presented, the contents actually loaded and whether the changed step happened. Mark unobservable selection or execution **unknown**. If an old copy loaded, keep the run in the offer comparison. Verify delivery before crediting or dismissing the edit.
 
 ## Decide what to change
 
-- **Only naming works** — Check availability and try an equally clear unnamed request to isolate clues in the name.
-- **Loaded but wrong** — Check access to the evidence. Find the earliest observable point where the error could have been caught.
-- **Both succeed** — Compare cost and unnecessary work. Test the case that requires the opposite choice.
+- **Only naming works** — Check availability. Try an equally clear unnamed request to isolate clues in the name.
+- **Loaded but wrong** — Check access to the evidence. Trace the earliest point where the error could have been caught.
+- **Both succeed** — Compare costs and unnecessary work. Test the opposite case.
 - **Unwanted selection** — Narrow the trigger and repeat the ordinary request too.
-- **Same grade, different decisions** — Keep the pair, change the check and replay earlier cases. Record what the new check catches and costs.
+- **Same grade, different decisions** — Keep the pair, revise the check and replay earlier cases. Record what it catches and costs.
 
-For a new procedure, compare unaided runs first. Trace a success, a plausible failure and an alternate success. Change one thing at a time and try unseen cases. Leave the order open when several methods work. Test whether a broader request still surfaces unexpected evidence.
+To decide [whether to offer the skill](references/selection.md), include every run assigned the offer, even missed deliveries and ignored offers. Harder cases may prompt more use. After adding or relabelling a skill, retest intended requests and similar ones already handled well. Look for shortened or missing descriptions. Weigh gains and losses by frequency and consequence. One failure warrants a case but says little about frequency. Repeat close comparisons before changing defaults.
 
-If later work depends on a decision, verify its supporting evidence before continuing. Allow an unresolved answer. Use the [worked handoff](references/testing-whether-an-agent-skill-helps.md#make-one-decision-predictable) to weigh the cost of a separate call against the ability to inspect or retry it. A schema constrains the answer, leaving the internal sequence unverified.
+## Test a proposed procedure
 
-When [testing delegation or reasoning effort](references/testing-whether-an-agent-skill-helps.md#isolate-the-effect-of-delegation-and-effort), vary one at a time. Compare solo work with optional delegation. Check who actually did the work and include worker costs. Two solo runs leave handoff untested. To test it directly, assign independent questions in a separate trial. Also try a case where one answer depends on the other.
+Compare unaided successes, a plausible failure and another valid route. Change one thing at a time. Try unseen and incomplete cases. Leave the order open where several routes work. Check whether a broad request still surfaces unexpected evidence.
 
-Repeat close comparisons before changing defaults. One failure gives you a useful case and little evidence of its frequency.
+For a [decision that later steps rely on](references/designing-a-skill-from-runs.md#make-one-decision-predictable), pass through and verify the cited evidence. Allow an unresolved answer. A schema shapes the reply without verifying the steps taken. Split out a call only if inspection, retry or stopping is worth the cost and possible loss of context.
+
+To test delegation, compare solo work with optional help at fixed lead settings. Check who did what and include worker costs. Two solo runs leave handoff untested. Test an assigned split separately on independent questions and on a case where one answer depends on another. To test effort, hold delegation fixed and vary one role at a time.

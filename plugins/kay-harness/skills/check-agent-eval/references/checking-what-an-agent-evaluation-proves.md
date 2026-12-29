@@ -1,54 +1,61 @@
-# Checking what an agent evaluation proves
+# Have you ever seen this test fail?
 
-A setup agent ran the installer successfully and left a package manifest. Would you tell a teammate the app is ready to demonstrate?
+A setup agent ran the installer and left a package manifest. Both checks pass. Would you tell a teammate that the app is ready to demonstrate?
 
-The sample skill in [Testing Agent Skills Systematically with Evals, section 2](https://developers.openai.com/blog/eval-skills) calls for a running development server and two interface components. The [Python example in section 5](https://developers.openai.com/blog/eval-skills) demonstrates a smaller test with a program that prints a greeting. The installer and manifest checks can pass for either program. If your decision is whether to start the demo, try starting the app.
+The sample skill in [Testing Agent Skills Systematically with Evals, section 2](https://developers.openai.com/blog/eval-skills) calls for a running development server. The [Python example in section 5](https://developers.openai.com/blog/eval-skills) checks less. It looks for the manifest and searches the record of commands for the words `npm install`. An app that crashes on opening would pass. So would `echo npm install`, which only prints the words.
 
-## Write down the mistake that would matter
+**A pass rules out only the mistakes that would have made the test fail.** So hand it some mistakes.
 
-Think of two outputs that would earn the same score today but lead you to make different decisions. Describe the smallest observation that separates them. The [GPT-6.2 guide, opening example and visual references](https://learn.chatgpt.com/guides/prompting-gpt-6-2-astra) illustrates this with an icon. Fine detail can be beautiful in an enlarged preview and disappear at toolbar size.
+## Which mistake does each test catch?
 
-Suppose an agent adds an export control to a drawing app. The team needs people to recognize the control at 24 pixels, activate it and receive the current drawing. These are three different claims. Here is how to test the checks themselves.
+A year is a leap year if it divides by 4. Years that divide by 100 are the exception, unless they also divide by 400. Here are four tests and five versions of the code.
 
-| Claim                                    | Give the evaluator a plausible failure                     | Evidence that can expose it                                                      |
-| ---------------------------------------- | ---------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| People can recognize Export              | A detailed icon collapses into a dark square at 24 pixels. | Show the toolbar at actual size and ask a reader to choose Export without hints. |
-| The control works                        | The correct icon appears on a button with no action.       | Activate it and observe whether a new download begins.                           |
-| The download contains the latest drawing | The button returns a cached image from an earlier edit.    | Add a distinctive mark before exporting. Open the new file and check for it.     |
+| Version of the code         | 2024 is “yes” | 2023 is “no” | 1900 is “no” | 2000 is “yes” |
+| --------------------------- | ------------- | ------------ | ------------ | ------------- |
+| Always says “no”            | **fails**     | passes       | passes       | **fails**     |
+| Always says “yes”           | passes        | **fails**    | **fails**    | passes        |
+| Divides by 4                | passes        | passes       | **fails**    | passes        |
+| Divides by 4 and not by 100 | passes        | passes       | passes       | **fails**     |
+| The full rule               | passes        | passes       | passes       | passes        |
 
-Also try a known good example and a correct implementation that takes a different route. An evaluator that rejects all three failures by rejecting every result is useless. Keep the smallest examples that reveal a mistake in the evaluation.
+Read down a column to see what a test is for. Only 1900 catches the third version and only 2000 catches the fourth. The last row matters too. A test that rejects everything would also catch all four mistakes.
 
-## Give each check the right evidence
+For the app, add a row for “installs and won't start.” Neither check fails there, so add one that opens the app.
 
-The [evaluation guide, sections 5–6](https://developers.openai.com/blog/eval-skills) combines execution events, direct checks of files and a separate review of the result. In Codex, `codex exec --json` emits events as lines of JSON.
+An old file can pass too. Suppose an agent should export the latest drawing. Put yesterday's export where the new one belongs. If the check still passes, have it look for a mark that you added to the drawing just before the export.
 
-Give the [Python check in section 5](https://developers.openai.com/blog/eval-skills) two simulated command records, both marked complete with exit code zero. One runs `npm install`. The other runs `echo npm install`, which only prints the words. The check credits both because it searches the command text. To verify installation, check which program ran and in which directory. If the trace leaves that unclear, mark installation unknown. Test the app separately to see whether it works.
+## Watch it fail before you trust it
 
-Use `--output-schema` on a separate, read-only grading run when another program needs predictable fields. For example, ask the reviewer for a criterion, verdict and evidence location. The following illustrative report has all three fields.
+Anthropic's 2025 guide to coding with AI says to have the tests written first, run them and [“confirm they fail”](https://www.anthropic.com/research/claude-code-best-practices) (section 3b). It gives no figures on how much this helps. The result can mean three things.
 
-```json
-{
-  "criterion": "latest drawing exported",
-  "verdict": "pass",
-  "evidence": "downloads/drawing.png"
-}
-```
+- **It fails because the answer is wrong.** Good. It notices that the work is missing.
+- **It fails because a file is missing.** It hasn't compared any answers yet. Add a dummy that answers wrongly and run it again.
+- **It passes.** Either the feature exists, the test is blind or the dummy happened to be right. The version that always says “no” passes 2023 and 1900. Keep those tests. Try “divides by 4,” and 1900 fails as it should.
 
-Now put yesterday’s drawing at that path. If the evaluator still passes it, the report is easy to parse and the check is too weak. Ask the reviewer to locate the distinctive mark or check it directly. If the file cannot be inspected, record that uncertainty. Keep it visible when comparing runs.
+**Each test should have failed once for a mistake you care about.** It doesn't have to fail today.
 
-## Check whether a revision lost something valuable
+Then keep one case back. Code that has memorized the four answers passes all four tests. Ask it about 2028.
 
-Imagine you asked for reading recommendations. The earlier draft labeled how the writer found each article. The revision adds a column explaining why each article won a place. In the process it loses every origin label. A test for the new column alone would pass.
+## When the test changes along with the work
 
-Keep one example with an origin but no comparison and another with a comparison but no origin. Check that both fail. A third example should include both. Then put a plausible but wrong source label on the third. If the grader cannot check the original record, report that the label is present and its accuracy is unknown. This applies the [evaluation guide’s regression cases and grading approach, sections 4–6](https://developers.openai.com/blog/eval-skills) to a report.
+A shop replaces the software in its tills, and the old tests can't run on it. The old one said that two mugs at €6.25 cost €12.50. The rewritten one says that two mugs have a price. The new one would accept €6.25.
 
-## Spend more when a cheap check misses a consequential error
+This happens to careful teams. Anthropic moved a service with about 700 tests to another programming language, with help from an AI model. A check of the rewritten tests found [more than 100 weakened assertions](https://www.anthropic.com/research/migrating-api-to-rust) (“Tests”). An assertion is one demand, and a test can hold many.
 
-Use fast checks for common failures. Add a build, a runtime exercise or a human judgment when it can catch something that would change the decision. Count retries, elapsed time and tool use separately so an expensive success remains visible. The [evaluation guide, sections 4 and 7](https://developers.openai.com/blog/eval-skills) suggests growing the suite from observed mistakes and adding heavier checks selectively.
+Plant the same mistake twice. Charge for one mug in a copy of the old software and run the old tests. Do the same in the new software with the new tests. If only the old ones complain, the new ones ask for less. Some demands deserve to go. A receipt doesn't have to be printed at 10:32.
 
-For a fresh case, imagine a plugin that promises to preserve spreadsheet formulas during an edit. A screenshot of the right totals could hide hard-coded numbers. Change an input in a copy and recalculate. A test that sees the total change can distinguish those two cases. It still leaves other formulas untested. State the scope of the evidence when handing off the result.
+## When a test should pass from the start
+
+Tidying code is meant to change nothing you can see, so its tests should pass before and after. Break something on purpose in a copy and watch the test complain.
+
+Save this effort for mistakes that would change what you do.
+
+**Check yourself.** A plugin promises to keep spreadsheet formulas when it edits a file. A screenshot shows the right totals. What could still be wrong, and what would show it?
+
+The totals could be typed in as plain numbers. Change an input in a copy and recalculate. If the total moves, that formula survived. The others are still untested, so say so.
 
 ## References
 
-- OpenAI. [Prompting GPT-6.2 in Codex](https://learn.chatgpt.com/guides/prompting-gpt-6-2-astra)
 - Dominik Kundel and Gabriel Chua. [Testing Agent Skills Systematically with Evals](https://developers.openai.com/blog/eval-skills)
+- Boris Cherny. [Claude Code: Best practices for agentic coding](https://www.anthropic.com/research/claude-code-best-practices). Anthropic, April 18, 2025. Marked as no longer maintained on January 26, 2026.
+- Lance Martin, Jake Eaton and others. [Migrating our Messages API to Rust](https://www.anthropic.com/research/migrating-api-to-rust). Anthropic, November 25, 2026.
