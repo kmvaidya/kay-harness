@@ -11,9 +11,10 @@ When an answer or downstream action depends on findings from multiple sources, t
 ## Expected behaviour
 
 - Identify the governing criterion and what it applies to. Preserve the caller’s limits on action.
+- Check the returned evidence against the conditions governing each part. Check requirements on the whole set when assembling the result.
 - Retain enough evidence to check the origin, scope and meaning of each finding that could change the decision.
 - Account for differences in units, overlapping evidence, conflicting claims and omissions before combining findings.
-- State the narrowest conclusion the evidence supports. Identify any unresolved question and what would settle it.
+- Check decisive facts against the originals, then check the conclusion against those facts and the caller’s criterion. When independent verification matters, have contributors verify their own inputs and another reader work out the answer from them. State the narrowest conclusion the evidence supports. Identify any unresolved question and what would settle it.
 
 ## Distinctions and exceptions
 
@@ -28,13 +29,14 @@ Two independent runs each cost $10 under the current approach. The alternative c
 | Save at least 20% on **each run**. | Withhold the recommendation. Savings are 30% and 10%. | Recommend the change because combined savings reach 20%. |
 | Save at least 20% **across both runs combined**. | Recommend the change. Spending falls from $20 to $16. | Reject the change because the second run saved only 10%. |
 
-If both reports came from the same run, they could not satisfy a requirement for two independent runs. If a worker’s cost is missing, identify the missing charge before claiming total savings.
+If both reports came from the same run, they could not satisfy a requirement for two independent runs. If a worker’s cost is missing, identify the missing charge before claiming total savings. An accurate sum of the listed charges cannot establish that every worker was included.
 
 ## Source lessons
 
-Kay approved this interpretation of four lessons. Together they connect reconciling investigations, verifying intermediate findings, comparing like measures and checking whether a plausible answer could lead to the wrong decision.
+**Interpretation.** Kay approved applying the caller’s criterion across contributors and across one agent’s steps. The lessons directly support passing on relevant conditions, checking the combined result, verifying intermediate evidence and choosing the unit of comparison. Applying those checks to both kinds of work remains a synthesis.
 
-- [Working with a coding agent](https://github.com/kmvaidya/Kay-Knowledge-Base/blob/a0a39548facfbf0222c3cb205961e02c0f3c8944/lessons/working-with-a-coding-agent.md#when-to-put-use-subagents-as-needed-in-agentsmd)
-- [Testing whether an agent skill helps](https://github.com/kmvaidya/Kay-Knowledge-Base/blob/a0a39548facfbf0222c3cb205961e02c0f3c8944/lessons/testing-whether-an-agent-skill-helps.md#make-one-decision-predictable)
-- [Conducting a literature survey](https://github.com/kmvaidya/Kay-Knowledge-Base/blob/a0a39548facfbf0222c3cb205961e02c0f3c8944/lessons/conducting-a-literature-survey.md#read-for-the-gaps-that-could-change-your-answer)
-- [Checking what an agent evaluation proves](https://github.com/kmvaidya/Kay-Knowledge-Base/blob/a0a39548facfbf0222c3cb205961e02c0f3c8944/lessons/checking-what-an-agent-evaluation-proves.md#write-down-the-mistake-that-would-matter)
+- [Which of your conditions reached the person doing the work?](https://github.com/kmvaidya/Kay-Knowledge-Base/blob/c988bf6076da8353633a0e63f6f9d56ea3afb89a/lessons/tracing-a-condition-down-the-chain.md)
+- [The answer was checked. Against what?](https://github.com/kmvaidya/Kay-Knowledge-Base/blob/c988bf6076da8353633a0e63f6f9d56ea3afb89a/lessons/what-did-the-check-go-back-to.md)
+- [Which steps should a skill spell out?](https://github.com/kmvaidya/Kay-Knowledge-Base/blob/c988bf6076da8353633a0e63f6f9d56ea3afb89a/lessons/designing-a-skill-from-runs.md)
+- [Conducting a literature survey](https://github.com/kmvaidya/Kay-Knowledge-Base/blob/c988bf6076da8353633a0e63f6f9d56ea3afb89a/lessons/conducting-a-literature-survey.md)
+- [Which unit gets a vote?](https://github.com/kmvaidya/Kay-Knowledge-Base/blob/c988bf6076da8353633a0e63f6f9d56ea3afb89a/lessons/choosing-the-unit-of-analysis.md)
