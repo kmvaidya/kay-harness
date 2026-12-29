@@ -9,7 +9,9 @@ Kay should be able to see which future decision will change, try it on an ordina
 
 ## Read the approved set and identify the decisions
 
-Open `../harness-knowledge-base/lessons/README.md` from the checkout root. Read each indexed lesson in full for a full application. On an update, read the changed sources in full and check the rest for interactions. If a source is unavailable or its status is unclear, identify the gap and keep working on the supported parts.
+Open `../harness-knowledge-base/lessons/README.md` from the checkout root. Identify the revision under review and the last set Kay approved for this project. Compare indexed paths **and contents**. A merged draft can still be unpublished. Trace renames, splits, merges and removals before carrying a decision forward. Flag any uncertain match or missing source and continue with the supported parts.
+
+Read each indexed lesson in full for a full application. On an update, read the changed sources in full and check the rest for interactions. Keep the proposed changes tied to the source and project revisions Kay will review. If either changes, show which decisions and checks need another look.
 
 For each lesson, recover the situation, the choice it affects, the evidence that distinguishes the alternatives and the condition that changes the answer. Separate the principle from the author's example. A paid job in a timeout example illustrates a duplicate effect. It doesn't set a universal retry limit.
 

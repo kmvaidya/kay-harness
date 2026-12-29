@@ -1,11 +1,14 @@
 ---
 name: resume-harness-work
-description: Use after a failed or ambiguous tool call, before repeating an interrupted action, and when saving, handing off or resuming work in this checkout.
+description: Use when scheduling or merging concurrent work, checking progress or stale records, after a failed call, or when saving, handing off or resuming work in this checkout.
 ---
 
 # Find the first unfinished step
 
 A lost reply can hide a completed action. Check what happened before repeating work. Keep moving on independent tasks within scope.
+
+- [Coordinate parallel work](references/parallel-work.md) when scheduling jobs, waiting on a reply, merging edits or comparing time to a useful result.
+- [Verify current state](references/checking-state.md) before relying on counts, logs, dates or old notes, correcting shared guidance or retiring a dependency.
 
 ## Recover from a failed call
 
@@ -27,6 +30,6 @@ At the limit, report the reference, last observation, risk of another attempt an
 
 For unfinished work, leave a short checkpoint where the next session can find it. Preserve the goal, limits, exact decisions and reasons, verified facts, relevant input versions, result locations, gaps and first permitted next step. Keep the detailed history available separately when needed. A sentence and a link may suffice for a small task.
 
-On return, compare each result's dependencies with the present files, local edits, tools, configuration and outputs. Reuse matching evidence. A timestamp alone may settle nothing. A changed client can invalidate a skill selection result even if the instructions match. Repeat affected checks where inputs changed or cannot be established. Preserve decisions whose reasons still hold.
+On return, exercise a small previously working path before building on it. If it fails, record the inherited fault and update the checkpoint before attributing it to new work. Compare each result's dependencies with the present files, local edits, tools, configuration and outputs. Reuse matching evidence. A timestamp alone may settle nothing. A changed client can invalidate a skill selection result even if the instructions match. Repeat affected checks where inputs changed or cannot be established. Preserve decisions whose reasons still hold.
 
 Replace pending checks with results and locations as you finish. Keep outstanding approvals visible. For a difficult handoff, have a reader with only the checkpoint and project locate the evidence, identify the first uncertainty and choose the next authorized step. Fix the part that led them astray.

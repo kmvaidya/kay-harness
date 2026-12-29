@@ -49,8 +49,9 @@ Before taking an action that needs approval, check that it covers the action and
 
 ## Read the local skill when the task arises
 
-- [Research a choice](.agents/skills/research-harness-options/SKILL.md) when reading evidence, comparing sources or recommending an approach.
-- [Tune the working harness](.agents/skills/tune-project-harness/SKILL.md) when diagnosing agent behaviour, changing instructions or controls, planning delegation or reconsidering a workaround.
-- [Evaluate a change](.agents/skills/evaluate-harness-change/SKILL.md) when testing skills, comparing configurations or checking a grader.
-- [Recover or resume](.agents/skills/resume-harness-work/SKILL.md) after a failed call or when checkpointing, handing off or resuming work. Check what already happened before repeating anything consequential.
-- [Write for a quick read](.agents/skills/write-harness-guidance/SKILL.md) when drafting or revising instructions, explanations or decision notes people will act on.
+- [Research a choice](.agents/skills/research-harness-options/SKILL.md) when reading or comparing sources, checking numbers or claims, tracing missing evidence, weighing causes or prioritizing fixes.
+- [Tune the working harness](.agents/skills/tune-project-harness/SKILL.md) when diagnosing agent behaviour, revising instructions, skills, settings or permissions, combining tools, planning delegation or reconsidering a workaround.
+- [Plan experiments](.agents/skills/plan-harness-experiments/SKILL.md) when choosing trials or controls, assessing uncertainty, comparing search strategies or deciding whether more work is worth its cost.
+- [Evaluate a change](.agents/skills/evaluate-harness-change/SKILL.md) when testing skills, comparing configurations or interfaces, interpreting scores or checking a grader, filter or review process.
+- [Coordinate or resume work](.agents/skills/resume-harness-work/SKILL.md) when scheduling or merging work, checking progress, recovering after a failed call or handing off. Check what already happened before repeating anything consequential.
+- [Write for a quick read](.agents/skills/write-harness-guidance/SKILL.md) when drafting or revising instructions, explanations or decision notes, testing when a partial answer becomes usable or reviewing examples for disclosure.

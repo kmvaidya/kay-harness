@@ -1,6 +1,6 @@
 ---
 name: write-harness-guidance
-description: Use when drafting or revising project instructions, explanations, decision notes or handoffs that readers must act on after a quick read.
+description: Use when drafting or revising project instructions, explanations, decision notes or handoffs, testing a partial answer for usability or reviewing demo outputs for disclosure.
 ---
 
 # Put the action and its limits where a skimming reader will see them
@@ -17,4 +17,18 @@ Read the headings in sequence. Can someone see what happens, find the exception 
 
 ## Check the short version with the body hidden
 
+Before cutting detail, [check what the reader can still recover](../research-harness-options/references/sources-and-summaries.md#what-can-the-short-version-safely-omit). Keep a condition in the opening when leaving it out would change the action.
+
 Show just the title, opening, headings, any figure and conclusion. Give the reader a fresh case without hints. Can they say what to do **and why**, including when to stop? If the action is wrong, repair the first misleading passage and try again. For a short handoff, run the same check on the opening alone.
+
+## When can someone act on a partial answer?
+
+Choose a valid action with a known result. A reader may inspect the first run before the others arrive. Naming the fastest requires all the times. Keep each claim with the conditions needed to act safely on it.
+
+Start at the user's request, including lookups and display delays. Time first visible content, first correct use and completion separately. A tool call can arrive before anything useful appears. Try the action on appearance, retry at fixed intervals if needed and check that the result survives. Keep failed attempts and runs. Pause delivery after appearance to test dependence on later content.
+
+## What can someone infer from the examples together?
+
+For each person or tool, distinguish facts they need, facts they can do without and facts they must never receive. Keep private facts out of channels visible to unintended readers. Use fictional or approved inputs for demos.
+
+Give a reader only the outputs, including earlier public examples. What plan, audience or timing could they infer across replies? Check each sensitive fact even if the overall guess was wrong. If the set reveals too much, change the inputs, regenerate the affected examples and check again alongside earlier releases. Sharing still needs its own authorization.
